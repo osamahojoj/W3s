@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Desk - Asset Inventory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #06090f; color: #f8fafc; }
+    </style>
+</head>
+<body class="flex min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+
+    <aside class="w-64 bg-[#0b101d] border-r border-slate-800/80 flex flex-col justify-between shrink-0">
+        <div>
+            <div class="p-5 border-b border-slate-800/80 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-600/20">
+                    ND
+                </div>
+                <div>
+                    <h2 class="font-bold text-slate-100 text-base leading-tight">Nexus Desk</h2>
+                    <p class="text-xs text-emerald-400 flex items-center gap-1.5 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Admin Portal
+                    </p>
+                </div>
+            </div>
+
+            <nav class="p-4 space-y-1.5">
+                <a href="admin_dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    Dashboard
+                </a>
+                <a href="admin_companies.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition">
+                    <i data-lucide="building-2" class="w-4 h-4"></i>
+                    Companies
+                </a>
+                <a href="admin_assets.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#162038] text-blue-400 font-medium text-sm border border-blue-500/20">
+                    <i data-lucide="server" class="w-4 h-4"></i>
+                    Asset Inventory
+                </a>
+                <a href="admin_users.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    Users & Techs
+                </a>
+                <a href="admin_sla_reports.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition">
+                    <i data-lucide="file-bar-chart-2" class="w-4 h-4"></i>
+                    SLA Reports
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-slate-800/80">
+            <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-rose-400 hover:bg-rose-500/10 font-medium text-sm transition">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-8 overflow-y-auto">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h1 class="text-2xl font-bold text-white tracking-tight">Global Asset Inventory</h1>
+                    <p class="text-sm text-slate-400 mt-1">Track serial numbers, hardware categories, and operational status across all clients</p>
+                </div>
+                <button onclick="openAssetModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/20 transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Add Asset
+                </button>
+            </div>
+
+            <div class="bg-[#0d1322] border border-slate-800/90 rounded-2xl overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-800/90 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        <h2 class="font-semibold text-white text-base">Hardware Registry</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-800/80 text-xs font-medium text-slate-300">98 total assets</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800/80 text-[11px] font-semibold tracking-wider text-slate-400 uppercase bg-[#0a0f1c]">
+                                <th class="py-3.5 px-6">Serial Number</th>
+                                <th class="py-3.5 px-6">Asset Name</th>
+                                <th class="py-3.5 px-6">Company</th>
+                                <th class="py-3.5 px-6">Category</th>
+                                <th class="py-3.5 px-6">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/60 text-sm">
+                            <tr class="hover:bg-slate-800/25 transition">
+                                <td class="py-4 px-6 font-mono text-amber-400 font-medium">SN-CSC-9300-8841</td>
+                                <td class="py-4 px-6 font-semibold text-white">Cisco Catalyst 9300 Core Switch</td>
+                                <td class="py-4 px-6 text-slate-300">Arab Bank</td>
+                                <td class="py-4 px-6 text-slate-400">Network</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Operational</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/25 transition">
+                                <td class="py-4 px-6 font-mono text-amber-400 font-medium">SN-FGT-600F-2190</td>
+                                <td class="py-4 px-6 font-semibold text-white">FortiGate 600F Next-Gen Firewall</td>
+                                <td class="py-4 px-6 text-slate-300">Zain Jordan</td>
+                                <td class="py-4 px-6 text-slate-400">Security</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">Maintenance</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/25 transition">
+                                <td class="py-4 px-6 font-mono text-amber-400 font-medium">SN-DEL-R750-5502</td>
+                                <td class="py-4 px-6 font-semibold text-white">Dell PowerEdge R750 Server</td>
+                                <td class="py-4 px-6 text-slate-300">Orange Telecom</td>
+                                <td class="py-4 px-6 text-slate-400">Hardware</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-rose-500/10 text-rose-400 border border-rose-500/20">Faulty</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="assetModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-[#0d1322] border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+                <h3 class="text-lg font-bold text-white">Register New Asset</h3>
+                <button onclick="closeAssetModal()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form action="#" method="POST" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Owner Company</label>
+                    <select name="company_id" required class="w-full bg-[#070b14] border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                        <option value="">-- Select Company --</option>
+                        <option value="1">Arab Bank</option>
+                        <option value="2">Zain Jordan</option>
+                        <option value="3">Orange Telecom</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Asset Name</label>
+                    <input type="text" name="name" required placeholder="e.g. Cisco Catalyst 9300 Switch" class="w-full bg-[#070b14] border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Serial Number</label>
+                    <input type="text" name="serial_number" required placeholder="e.g. SN-CSC-9300-8841" class="w-full bg-[#070b14] border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Category</label>
+                        <select name="category" required class="w-full bg-[#070b14] border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                            <option value="Network">Network</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Security">Security</option>
+                            <option value="Software">Software</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Status</label>
+                        <select name="status" required class="w-full bg-[#070b14] border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                            <option value="Operational">Operational</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Faulty">Faulty</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+                    <button type="button" onclick="closeAssetModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/20 transition">
+                        Add Asset
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function openAssetModal() {
+            const modal = document.getElementById('assetModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAssetModal() {
+            const modal = document.getElementById('assetModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
